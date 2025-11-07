@@ -1,0 +1,68 @@
+<%- include("templates/encabezado.ejs", {titulo: "Inicio"}) %>
+
+<%
+    var a = 8
+    var b = 10
+    var c = a+b
+    var texto = "Esto es un texto"
+%>
+
+<%= c %>
+
+<a href="/info/<%= c %>">enviar datos</a>
+
+<!-- Reemplazamos la lista ul por una tabla -->
+<div class="table-container">
+    <table class="artistas-table">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Nombre del Artista</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% artistas.forEach((artista, index) => { %>
+                <tr>
+                    <td><%= index + 1 %></td>
+                    <td><%= artista %></td>
+                </tr>
+            <% }); %>
+        </tbody>
+    </table>
+</div>
+
+<style>
+    .table-container {
+        margin: 20px 0;
+    }
+    .artistas-table {
+        width: 50%;
+        border-collapse: collapse;
+        margin: 0 auto;
+    }
+    .artistas-table th, .artistas-table td {
+        border: 1px solid #ddd;
+        padding: 8px;
+        text-align: left;
+    }
+    .artistas-table th {
+        background-color: #f2f2f2;
+    }
+    .artistas-table tr:nth-child(even) {
+        background-color: #f9f9f9;
+    }
+</style>
+
+<p>
+Lorem ipsum, dolor sit amet consectetur adipisicing elit. Aperiam voluptas facere voluptate, quia qui 
+alias vel tempore sunt itaque, sint nesciunt! Similique magni laborum tempora! Quia dolorem voluptatum
+</p>
+<br>
+<p>
+Lorem, ipsum dolor sit amet consectetur adipisicing elit. Molestias eius veritatis quam nobis labore 
+illum eveniet, ea laborum aperiam temporibus voluptas, reprehenderit itaque alias, veniam rem iste ar.
+</p>
+
+</div>
+
+<%- include("templates/pie.ejs") %>
